@@ -1,0 +1,58 @@
+:root {
+	--color-one: #13161F;
+    --color-two: #1C212E;
+    --color-three:#5CF2B8;
+    --color-four:#74B9FF;
+    --color-five:#F1F5F9;
+    --color-six:#94A3B8;
+    --color-seven:#2A3142;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:plus-jakarta-sans, sans-serif;
+}
+
+body{
+    background-color:var(--color-one);
+    color:var(--color-five);
+}
+
+.header{
+    background-color:var(--color-two);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 30px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+}
+
+.title{
+    font-family:orbitron, sans-serif;
+    font-size:1.2rem;
+    color:var(--color-five);
+}
+
+nav a{
+    display:inline;
+    padding:4px;
+    margin:4px;
+    color:var(--color-six);
+    text-decoration:none;
+}
+
+nav a:first-child{
+    color:var(--color-three);
+}
+
+nav a:last-child{
+    color:var(--color-three);
+    border:1px solid var(--color-three);
+    border-radius:5px;
+}

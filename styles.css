@@ -3,27 +3,35 @@
     --color-two: #1C212E;
     --color-three:#5CF2B8;
     --color-four:#74B9FF;
-    --color-five:#F1F5F9;
+    --text-color:#F1F5F9;
     --color-six:#94A3B8;
     --color-seven:#2A3142;
+    --primary-font: 'Plus Jakarta Sans', sans-serif;
+    --secondary-font:'Orbitron', sans-serif;
+    --additional-font:'Audiowide', sans-serif;
 }
 
 *{
     box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:plus-jakarta-sans, sans-serif;
 }
 
 body{
+    display:grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
     background-color:var(--color-one);
-    color:var(--color-five);
+    color:var(--text-color);
+    font-family:var(--primary-font);
+    font-size:16px;
+    margin:0;
 }
 
 .header{
-    background-color:var(--color-two);
-    display:flex;
-    justify-content:space-between;
+    grid-area:header;
+    width:100%;
+    display:inline-flex;
     align-items:center;
     padding:10px 30px;
 }
@@ -31,19 +39,29 @@ body{
 .logo{
     width:50px;
     height:50px;
+    margin-right:10px;
 }
 
 .title{
-    font-family:orbitron, sans-serif;
-    font-size:1.2rem;
+    font-family:var(--secondary-font);
     color:var(--color-five);
+    font-size:2rem;
 }
 
-nav a{
-    display:inline;
+nav {
+    position:fixed;
+    top:10px;
+    right:10px;
+    display:flex;
+    gap:20px;
+    background-color:var(--color-two);
+    padding:20px 20px;
+    border-radius:30px;
+}
+
+a{
     padding:4px;
-    margin:4px;
-    color:var(--color-six);
+    color:var(--text-color);
     text-decoration:none;
 }
 
@@ -52,7 +70,46 @@ nav a:first-child{
 }
 
 nav a:last-child{
-    color:var(--color-three);
-    border:1px solid var(--color-three);
+    color:var(--color-one);
+    background-color:var(--color-three);
+    padding:4px 8px;
     border-radius:5px;
+}
+
+main{
+    grid-area:main;
+    display:grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+        "intro image"
+        "skills skills"
+        "projects projects"
+        "contact contact";
+    max-width:1400px;
+    margin:auto;
+}
+
+.intro{
+    grid-area:intro;
+    width:60%;
+    padding:20px;
+}
+
+.highlight{
+    color:var(--color-three);
+    font-family:var(--additional-font);
+    font-weight:bold;
+    font-size:1.5rem;
+}
+
+.intro-img{
+    grid-area:image;
+    width:40%;
+    padding:20px;
+}
+
+footer{
+    grid-area:footer;
+    text-align:center;
+    padding:10px 0;
 }
